@@ -13,7 +13,7 @@ notes for an instrument further down the device chain, with its own editor for
 exploring harmonic relationships.
 
 This is an aspiration. The repository is at the research and planning stage:
-there is a provisional research recommendation, but no implemented visualiser,
+we have selected femtovg + baseview for the spike, with no implemented visualiser,
 measured performance result or loadable plug-in yet.
 
 ## A musical map you can explore
@@ -38,8 +38,8 @@ The immediate work has three stages:
 
 1. **Research Rust visualisation.** Compare minimal rendering approaches and
    suitable UI libraries for clear geometry, excellent text, interaction and
-   low resource use. Vector-based rendering is a promising starting point to
-   investigate. Select a first choice with evidence and a credible fallback.
+   low resource use. We have selected femtovg + baseview for the spike, with
+   alternatives and limits recorded in the research.
 2. **Build and iterate on a standalone spike.** Use the research result to
    explore an OTH connected-graph visualiser: stable neighbourhoods, readable
    labels, selection, navigation and an inspectable path. Refine it with visual
@@ -94,14 +94,16 @@ available in the local planning worktree.
 | Planning overview and conventions | [Planning index](https://github.com/music-comp/bitwig-oth/blob/planning/README.md) · [Repository guidance](AGENTS.md) |
 | Project 01: Rust visualisation research | [Research plan](https://github.com/music-comp/bitwig-oth/blob/planning/project01-rust-visualisation-research/project-plan.md) · [Acceptance ledger](https://github.com/music-comp/bitwig-oth/blob/planning/project01-rust-visualisation-research/ledger.md) |
 | Project 01: source-review results | [Library comparison and recommendation](https://github.com/music-comp/bitwig-oth/blob/planning/project01-rust-visualisation-research/artifacts/library-research.md) · [Spike workloads and evaluation contract](https://github.com/music-comp/bitwig-oth/blob/planning/project01-rust-visualisation-research/artifacts/spike-handoff.md) |
-| Project 02: OTH visualiser spike | [Follow-on project stub](https://github.com/music-comp/bitwig-oth/blob/planning/project02-oth-visualiser-spike/project-plan.md) · [Acceptance ledger](https://github.com/music-comp/bitwig-oth/blob/planning/project02-oth-visualiser-spike/ledger.md) |
+| Project 02: OTH visualiser spike | [Project plan](https://github.com/music-comp/bitwig-oth/blob/planning/project02-oth-visualiser-spike/project-plan.md) · [Design](https://github.com/music-comp/bitwig-oth/blob/planning/project02-oth-visualiser-spike/design.md) · [Acceptance ledger](https://github.com/music-comp/bitwig-oth/blob/planning/project02-oth-visualiser-spike/ledger.md) |
+| Project 02: first implementation arc | [Navigable graph plan](https://github.com/music-comp/bitwig-oth/blob/planning/project02-oth-visualiser-spike/arc01-navigable-graph/arc-plan.md) · [Reference canvas slice](https://github.com/music-comp/bitwig-oth/blob/planning/project02-oth-visualiser-spike/arc01-navigable-graph/slice01-reference-canvas/slice-plan.md) · [Prepared CC packet](https://github.com/music-comp/bitwig-oth/blob/planning/project02-oth-visualiser-spike/arc01-navigable-graph/slice01-reference-canvas/cc-prompt.md) |
 | Later OTH/Bitwig work | [Backlog and entry conditions](https://github.com/music-comp/bitwig-oth/blob/planning/backlog/README.md) |
 
-The first source-review pass proposes **femtovg + baseview**, with
-**egui + egui-baseview** as the fallback if editor controls become the larger
-engineering burden. This is a provisional choice for experimentation, not a
-claim of low CPU use or verified Bitwig embedding. Project 02 will be developed
-from the accepted research result and the linked evaluation contract.
+We have chosen **femtovg + baseview** for Project 02. Its first arc progresses
+from a native vector/music-text reference canvas to graph navigation and a
+path/voice inspector. The detailed plan includes visual review, event-driven
+redraw and repeatable resource measurements. The first implementation packet is
+prepared; execution has not started. Low CPU use and Bitwig embedding remain
+claims to test. egui is retained as a contingency if controls become too costly.
 
 There are no build or installation instructions yet. They will arrive with the
 first runnable experiment. The initial target is Duncan's macOS/Bitwig setup;
