@@ -1,12 +1,17 @@
 # Project 02 research handoff
 
-**Proposed input · 2026-12-09 · not an implementation assignment**
+**Research input · stack selected 2026-12-09 · not an implementation assignment**
+
+Duncan selected femtovg + baseview after this handoff was written. Project 02
+now has a [detailed plan](../../project02-oth-visualiser-spike/project-plan.md)
+consuming the stack choice and protocol below. Measurement settings and acceptance
+thresholds remain proposed/pending calibration; implementation has not started.
 
 Read [the source-review report](library-research.md) for the recommendation,
 exact revisions and unresolved compatibility questions. The proposed starting
 stack is femtovg/baseview; egui/egui-baseview is the fallback for excessive UI
 engineering cost. This handoff makes the first experiment plan-able; it does
-not accept Project 01 or authorize Project 02 implementation.
+not close Project 01 or authorize Project 02 implementation.
 
 ## Inputs to settle before executing the spike
 

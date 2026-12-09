@@ -8,8 +8,8 @@ documentation live on the source branch. Never merge this branch into source.
 
 | Project | Status | Result | Dependency |
 | --- | --- | --- | --- |
-| [Project 01](project01-rust-visualisation-research/project-plan.md) | Active; source pass proposed | femtovg/baseview first choice, egui fallback; acceptance and measurements pending | OTH visual use cases and target environment to calibrate |
-| [Project 02](project02-oth-visualiser-spike/project-plan.md) | Stub; not started | A standalone connected-graph visualiser refined through visual review and resource measurements | Accepted Project 01 selection/handoff |
+| [Project 01](project01-rust-visualisation-research/project-plan.md) | Active; stack selected | femtovg/baseview selected by Duncan; independent review and measurements pending | OTH visual use cases and target environment to calibrate |
+| [Project 02](project02-oth-visualiser-spike/project-plan.md) | Detailed; execution not started | Standalone canvas, graph navigation, path inspector and measured visual/resource acceptance | Selected stack; target/OTH inputs at their applicable gates |
 
 [The backlog](backlog/README.md) retains the later CLAP integration and other
 OTH/Bitwig work. It is a set of candidates, not authorization to implement them.
@@ -19,16 +19,18 @@ CLAP integration once the visual result and resource use are satisfactory.
 ## How to enter
 
 Read [AGENTS.md](AGENTS.md), the relevant project plan and its sibling ledger.
-Both project ledgers are open. Project 01 now has a provisional source-backed
-recommendation, not a measured or accepted graphics implementation.
+Both project ledgers are open. Duncan selected femtovg/baseview for the spike;
+no measured or accepted graphics implementation is claimed.
 
 - [Library comparison, recommendation and pinned sources](project01-rust-visualisation-research/artifacts/library-research.md)
-- [Proposed Project 02 workloads, visual rubric and measurement contract](project01-rust-visualisation-research/artifacts/spike-handoff.md)
+- [Project 02 workloads, visual rubric and measurement contract](project01-rust-visualisation-research/artifacts/spike-handoff.md)
+- [Project 02 design](project02-oth-visualiser-spike/design.md) and [Arc 01 plan](project02-oth-visualiser-spike/arc01-navigable-graph/arc-plan.md)
+- [Prepared first slice](project02-oth-visualiser-spike/arc01-navigable-graph/slice01-reference-canvas/slice-plan.md) and [CC packet](project02-oth-visualiser-spike/arc01-navigable-graph/slice01-reference-canvas/cc-prompt.md) (not dispatched)
 
-These are CDC research inputs at project scale. No arc/slice execution, CC
-assignment, benchmark, spike, plug-in or independent acceptance has been opened
-or claimed. Use the default Two-Contributor Workflow for future execution
-unless Duncan selects another arrangement. Self-checks remain author-attested.
+Project 02's first arc and complete first-slice open set are prepared. No CC
+execution is dispatched, and no benchmark, running spike, plug-in or independent
+acceptance is claimed. Use the default Two-Contributor Workflow for future
+execution unless Duncan selects another arrangement. Self-checks remain attested.
 
 ## Record conventions
 

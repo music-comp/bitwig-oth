@@ -12,87 +12,124 @@ related:
 
 # Project 02 — OTH visualiser spike
 
-## Status and purpose
+## Outcome and authority
 
-This is the follow-on stub requested by Duncan on 2026-12-09. No spike has
-started. Develop its detailed design and first arc/slice from the accepted
-[Project 01 selection and handoff](../project01-rust-visualisation-research/project-plan.md).
-Do not select a library or pre-design its implementation in this stub.
+Deliver a runnable standalone Rust graph explorer that Duncan can use to judge
+visual quality, navigation and resource cost before we investigate a CLAP shell.
+The chosen stack is **femtovg + baseview**, selected by Duncan on 2026-12-09:
+"Let's go with femtovg + baseview". His same request authorizes detailing this
+project and publishing the research/planning and README updates.
 
-The intended result is a standalone Rust connected-graph visualiser that we
-can iterate on together: convincing enough visually and inexpensive enough
-computationally to justify investigating a native Bitwig plug-in editor next.
+This is planning, not execution. No prototype, benchmark or host test has run.
+The first implementation packet is prepared below; it has not been dispatched.
+No new research, alternate renderer implementation, audio engine, theory-library
+port or CLAP plugin is included in this planning authorization.
 
-Project 01's first source pass now provides a [proposed stack decision](../project01-rust-visualisation-research/artifacts/library-research.md)
-and [concrete spike inputs](../project01-rust-visualisation-research/artifacts/spike-handoff.md).
-They remain reviewable proposals. Their existence does not satisfy this stub's
-acceptance/entry gates or open implementation.
+Consume Project 01's [comparison](../project01-rust-visualisation-research/artifacts/library-research.md)
+and [spike contract](../project01-rust-visualisation-research/artifacts/spike-handoff.md).
+The selected stack is sufficient to detail this project without waiting for
+every Project 01 review row to close. It does not establish performance, visual
+acceptance, dependency compatibility or host support. Those open claims remain
+visible in the two ledgers.
 
-## Entry and authority
+## Design and first useful delivery
 
-Required inputs are a first-choice stack/fallback, stated limitations,
-representative workloads, a visual rubric and a measurement/calibration method.
-It is the accepted handoff that matters, not every conceivable research topic
-being closed. Before execution, identify the target hardware and OTH reference
-fixture, agree numerical performance targets and a bounded experimental scope,
-and write the first arc/slice's complete open set.
+[design.md](design.md) defines the module boundaries, graph identity and path
+contracts, camera, invalidation, lifecycle and failure behaviour. Start with a
+native vector reference scene: curves, arrowheads, music text, controlled zoom
+and an empty-window baseline. It is immediately useful for discussing appearance
+and identifying shell/renderer costs before adding graph complexity.
 
-The current authorization is to create this stub. It does not authorize
-prototype code, CLAP integration or migration of the theory library. Default
-future workflow is Two-Contributor: Duncan as Operator, CDC to detail the plan
-with him, CC/reviewer contexts unassigned. Self-checks do not establish
-independent acceptance. Use the framework's per-scale review records when work
-is actually executed; none has been created for a hypothetical result.
+The following increments add a bounded synthetic neighbourhood, then route
+selection and a voice-movement inspector. The eventual layout is a view of
+graph data, not a definition of OTH or a claim about musical distance.
 
-## Proposed capability boundaries
+Source delivery will use a single Cargo package at repository root, library
+modules under `src/` and binary `oth-visualiser`. Public instructions stay in
+the source README and `docs/visualiser-spike.md`; synthetic fixtures live under
+`fixtures/`. Keep implementation off the orphan planning branch. Each slice
+uses its own `codex/` source branch from the accepted source baseline and returns
+a candidate for review; integration into `main` is owned by CDC/Operator after
+acceptance, with new remote publication separately authorized.
 
-- Keep model, layout, rendering, interaction and platform shell separable.
-- Support a local neighbourhood with stable IDs, labelled/directed and, where
-  the model requires them, parallel edges; inspect concrete voice movements.
-- Explore selection, pan/zoom, recentering and a path/breadcrumb display, with
-  keyboard access and important states distinguishable without colour alone.
-- Use a sourced OTH fixture for musical claims. Synthetic fixtures may stress
-  the renderer, clearly labelled; no theory definition follows from a drawing.
-- Preserve adjacency and transformation identity as data. Treat a 2D layout as
-  a projection; do not imply an unverified musical metric or dimension.
-- Iterate from reproducible examples and actual visual feedback. Measure
-  layout separately from redraw and idle/interaction resource cost.
+## Roadmap
 
-Audio audition is a useful possible increment, to be scoped when this project
-is detailed. It is not a prerequisite to testing the renderer and must not
-silently turn this spike into the later CLAP note generator.
-
-## Provisional roadmap
-
-| Arc | Result | Dependencies |
+| Arc | Capability and destination | Inputs and exit |
 | --- | --- | --- |
-| arc01-navigable-graph | A reproducible standalone visual experiment for inspecting and navigating one bounded neighbourhood and its path. | Accepted research handoff, sourced fixture and detailed slice design |
-| arc02-visual-and-resource-acceptance | Iterated visual behaviour and measured idle/interaction costs, with an explicit accept/reject/continue decision and plug-in handoff. | The runnable experiment and predeclared measurement/visual criteria |
+| [arc01-navigable-graph](arc01-navigable-graph/arc-plan.md) | A runnable reference canvas → graph navigation → preserved path/inspector. Root Cargo application, fixtures and user guide. | Selected stack; first slice needs no musical model. Exit: reviewed composition of three usable increments with initial visual/resource evidence. |
+| arc02-visual-and-resource-acceptance | A refined explorer with sourced OTH specimen, agreed resource limits, reproducible evaluation and a bounded CLAP handoff. Same application plus producing slices' evidence. | Arc 01's accepted runnable result, target Mac/display, OTH reference input and calibrated thresholds. Detail the arc when those inputs exist. |
 
-This is a shape to revisit after Project 01, not an issued implementation
-breakdown. No arc/slice directories or prompts are open. Durable evidence will
-use each producing slice's `artifacts/`; runnable code/examples will live on
-the source branch under paths chosen during design, not on `planning`.
+The second arc is not a separate late quality pass: each earlier slice already
+owns its visual, keyboard, lifecycle and resource checks. Arc 02 answers the
+remaining application-level questions using the usable explorer. Do not create
+its slice prompts or closing records in advance.
 
-## Intended definition of done
+## Experiment and acceptance contract
 
-The [ledger](ledger.md) captures the provisional acceptance obligations. The
-spike should be runnable from its source revision, preserve the fixture's graph
-semantics, meet the agreed visual and resource criteria, and leave a bounded
-handoff identifying what still needs to be tested inside a plug-in host.
-Record Duncan's visual verdict separately from author checks and numerical
-measurements. If it misses a target, preserve the result and amend the next
-experiment openly; do not redefine "low CPU" after seeing the measurements.
+The [research handoff](../project01-rust-visualisation-research/artifacts/spike-handoff.md)
+is the measurement/rubric source of record. Keep its Local (17/40), Dense
+(81/240), Stress (257/1,024), typography and recentering fixtures explicitly
+synthetic. Version their exact nodes, edges, labels and positions. Sizes are
+proposed test settings, not OTH facts or a promised supported capacity.
 
-CLAP integration follows only after we have a visual result we like and
-acceptable measured resource use. Its host windowing, timing, note routing and
-state tests remain [OTH-001](../backlog/README.md#oth-001--clap-note-generator-integration).
+Measure the empty shell, reference plate and graph in release builds. Separate
+fixed-position rendering from layout, and visible-static from active interaction,
+hidden/minimised and later host-hidden states. Record CPU convention, wakeups,
+GPU/energy availability, memory, allocations and latency distributions with
+hardware/build/display metadata and repetitions. No GPU counter means unknown,
+not zero. No frame logger may introduce its own periodic wakeup loop.
+
+First-slice measurements calibrate; they do not claim "low CPU" success. Before
+resource acceptance, Duncan and CDC record numerical targets in the active slice
+plan, naming hardware, workload, units and sample window. Target agreement must
+precede success runs. Retain a miss and its disposition rather than changing
+the target after seeing results.
+
+Duncan records visual verdicts against named captures and interactions. Check
+music glyph coverage, curves and parallel edges, focus, non-colour state cues,
+pointer-anchored zoom and stable recentering. A source claim or author preference
+does not establish that verdict.
+
+## Dependencies and held decisions
+
+| Input/decision | Needed for | Owner and handling |
+| --- | --- | --- |
+| Execution request and CC context | Starting the prepared first slice | Duncan; planning does not dispatch execution or select Autonomous Mode. |
+| Toolchain and resolved dependency lock | Reproducible first runnable scene | CC records and CDC reviews during slice 01; start at the verified example's femtovg 0.26.0 and pinned baseview revision. Do not silently upgrade. |
+| Font files and coverage/licence | First meaningful typography review | Operator supplies local fonts or CC proposes documented redistributable assets. No silent copying of system fonts into Git. The first binary can accept local font paths. |
+| Target Mac/display and performance limits | Target acceptance, not ordinary development smoke checks | Duncan/CDC; an unconfirmed development machine must be labelled as such. |
+| OTH source/reference fixture | Musically authoritative graph/voice claims and Arc 02 acceptance | Duncan locates existing theory/reference work; CDC records provenance and maps one small example. Synthetic rendering can proceed independently. |
+| OpenGL versus wgpu/Metal | Long-term Mac backend decision before CLAP integration | Initial spike uses the demonstrated OpenGL route. CDC proposes a focused follow-up only if source/measurement evidence warrants it; no second backend is commissioned here. |
+
+Default workflow is Two-Contributor: Duncan is Operator, Sofie owns CDC design
+and first-slice preparation, CC and later independent review contexts are
+unassigned. Slice review uses `cdc-verification.md`; project acceptance requires
+independent composition review and Duncan's visual/resource decision. Self-checks
+are attested evidence. All [ledger](ledger.md) rows remain open.
+
+## Completion and limits
+
+The delivered application must preserve fixture identities and directed/parallel
+connections, support predictable camera/selection/path exploration, remain quiet
+when unchanged under the agreed measurements, and reproduce its visual examples
+from pinned inputs. Arc 02 must include a sourced OTH example before claiming
+musical correctness. If those sources remain unavailable, return the useful
+synthetic explorer and an explicit blocker; do not close it as a validated OTH
+implementation without an Operator-approved amendment.
+
+The CLAP handoff records parent/view lifecycle, focus/scale/resizing, teardown,
+multiple instances and note-output tests still required by
+[OTH-001](../backlog/README.md#oth-001--clap-note-generator-integration).
+Audio audition, editable clips, MCP integration and general theory infrastructure
+remain separate backlog scope. The editor must be designed so later closing its
+window need not terminate musical processing.
 
 ## Version history
 
-- **v1.0 — 2026-12-09:** Dependent stub created from Duncan's requested
-  sequence. Library, implementation, concrete slice design and performance
-  thresholds deliberately await Project 01.
-
-- **v1.1 — 2026-12-09:** Linked Project 01's proposed research inputs without
-  advancing this project or issuing implementation work.
+- **v1.0 — 2026-12-09:** Dependent stub created from Duncan's requested sequence.
+- **v1.1 — 2026-12-09:** Linked the proposed Project 01 research inputs.
+- **v1.2 — 2026-12-09:** Duncan selected femtovg/baseview and requested detailed
+  planning. Added design, first arc and prepared first slice. Refined the initial
+  input gate: a sourced OTH fixture is required for musical claims and Arc 02,
+  while synthetic canvas/navigation work can proceed first. Numerical targets
+  follow baseline calibration; this changes sequencing, not final acceptance.

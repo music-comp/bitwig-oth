@@ -130,8 +130,11 @@ uses Skia and defaults to continuous frame driving; the baseview CLAP/femtovg
 example provides a route but contains a hide-calls-show defect. Its OpenGL route
 and a future wgpu/Metal route require separate evaluation.
 
-Project 01 remains active. The ledger records author-attested evidence and
-pending independent/Operator review; Project 02 remains an unstarted stub.
+On 2026-12-09 Duncan selected femtovg + baseview and requested detailed
+Project 02 planning. The stack decision is now Operator-selected for the spike;
+this is sufficient input to plan Project 02. The historical report remains
+source evidence, not a runtime verdict. Project 01 remains active with pending
+independent review/closure; Project 02 is detailed but implementation unstarted.
 
 ## Definition of done
 
@@ -174,7 +177,7 @@ See [OTH-001](../backlog/README.md#oth-001--clap-note-generator-integration).
 - Whether any extension beyond the initial source-only pass is useful; none is implied.
 - Numerical CPU/GPU/memory and response targets after calibration.
 - Which model/reference sources define the first real OTH fixture.
-- Acceptance or revision of the provisional femtovg/baseview choice and egui fallback.
+- Independent research review and closure; the femtovg/baseview spike choice is selected. The egui contingency needs a new decision before implementation.
 
 ## Version history
 
@@ -186,3 +189,7 @@ See [OTH-001](../backlog/README.md#oth-001--clap-note-generator-integration).
 - **v1.1 — 2026-12-09:** Recorded Duncan's research-start request, bounded the
   source-only pass, linked the comparison/handoff and proposed a first choice
   with explicit counterevidence. No implementation or independent close claimed.
+
+- **v1.2 — 2026-12-09:** Recorded Duncan's femtovg/baseview selection and use of
+  that bounded input for Project 02 planning. Independent review, measurements
+  and host evidence have not been inferred from the stack selection.

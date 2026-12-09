@@ -2,6 +2,13 @@
 
 **Project 01 · source-review pass 01 · 2026-12-09 · Sofie (Codex)**
 
+## Subsequent Operator decision
+
+2026-12-09: Duncan selected **femtovg + baseview** for the spike and requested
+[detailed Project 02 planning](../../project02-oth-visualiser-spike/project-plan.md).
+The original source-review recommendation below is retained. The selection does
+not establish runtime performance, rendered visual quality or host compatibility.
+
 ## Decision proposed
 
 Start the graph-first standalone spike with **femtovg + baseview**, using
