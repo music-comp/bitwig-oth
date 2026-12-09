@@ -13,8 +13,8 @@ notes for an instrument further down the device chain, with its own editor for
 exploring harmonic relationships.
 
 This is an aspiration. The repository is at the research and planning stage:
-there is no implemented visualiser, selected graphics library, performance
-result or loadable plug-in yet.
+there is a provisional research recommendation, but no implemented visualiser,
+measured performance result or loadable plug-in yet.
 
 ## A musical map you can explore
 
@@ -86,20 +86,22 @@ is `.worktrees/planning`; its `README.md` indexes the projects and backlog.
 From an existing checkout, `git show planning:README.md` opens that index without
 switching the source worktree.
 
-The links below target files on the `planning` branch. They become available
-on GitHub when that branch is pushed; the same files are already available in
-the local planning worktree.
+The links below target files on the `planning` branch; the same records are
+available in the local planning worktree.
 
 | Research and planning | Records |
 | --- | --- |
 | Planning overview and conventions | [Planning index](https://github.com/music-comp/bitwig-oth/blob/planning/README.md) · [Repository guidance](AGENTS.md) |
 | Project 01: Rust visualisation research | [Research plan](https://github.com/music-comp/bitwig-oth/blob/planning/project01-rust-visualisation-research/project-plan.md) · [Acceptance ledger](https://github.com/music-comp/bitwig-oth/blob/planning/project01-rust-visualisation-research/ledger.md) |
+| Project 01: source-review results | [Library comparison and recommendation](https://github.com/music-comp/bitwig-oth/blob/planning/project01-rust-visualisation-research/artifacts/library-research.md) · [Spike workloads and evaluation contract](https://github.com/music-comp/bitwig-oth/blob/planning/project01-rust-visualisation-research/artifacts/spike-handoff.md) |
 | Project 02: OTH visualiser spike | [Follow-on project stub](https://github.com/music-comp/bitwig-oth/blob/planning/project02-oth-visualiser-spike/project-plan.md) · [Acceptance ledger](https://github.com/music-comp/bitwig-oth/blob/planning/project02-oth-visualiser-spike/ledger.md) |
 | Later OTH/Bitwig work | [Backlog and entry conditions](https://github.com/music-comp/bitwig-oth/blob/planning/backlog/README.md) |
 
-Project 02 will be developed from the accepted research result. Research
-findings and experiment reports will be linked here as they are produced;
-the current research plan is a charter, not a completed library comparison.
+The first source-review pass proposes **femtovg + baseview**, with
+**egui + egui-baseview** as the fallback if editor controls become the larger
+engineering burden. This is a provisional choice for experimentation, not a
+claim of low CPU use or verified Bitwig embedding. Project 02 will be developed
+from the accepted research result and the linked evaluation contract.
 
 There are no build or installation instructions yet. They will arrive with the
 first runnable experiment. The initial target is Duncan's macOS/Bitwig setup;
