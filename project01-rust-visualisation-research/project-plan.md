@@ -1,6 +1,6 @@
 ---
 project: project01-rust-visualisation-research
-status: planned
+status: active
 planned-release: null
 depends-on: []
 blocks:
@@ -27,15 +27,22 @@ the plug-in framework.
 ## Authority and current status
 
 Duncan requested this project and its research → spike → CLAP sequence on
-2026-12-09. This bootstrap establishes the research charter and acceptance
-ledger only. No library survey, selection, benchmark or execution assignment
-has been completed here. No arc or slice is open yet.
+2026-12-09, then explicitly asked Sofie to start Project 01 by researching Rust
+visualisation, low CPU use, vector quality and practical CLAP embedding.
 
-Before dispatch, agree a bounded initial source-review pass and its resource
-limit with Duncan, following the framework's investigation contract. The
-usefulness, consumer and applicability are stated here; no numeric time/token
-budget has been approved. Do not infer authorization for an unbounded survey,
-multiple application implementations or an automatic extension of the pass.
+The initial source-review pass is now recorded as CDC research input. It
+covers eight stack families, redraw/text/native-window evidence and a proposed
+Project 02 evaluation contract. Its endpoint is a justified shortlist and the
+smallest discriminating spike, rather than application builds or measurements.
+No numeric time/token budget was supplied or invented. Further implementations,
+benchmarks, survey expansion and CLAP execution are outside this pass.
+
+Two project-level supporting files meet concrete needs not met by this charter:
+[library-research.md](artifacts/library-research.md) records the reproducible
+source comparison and decision rationale; [spike-handoff.md](artifacts/spike-handoff.md)
+supplies workloads, a visual rubric and the measurement contract. These are
+pre-slice CDC research inputs, not fabricated CC delivery or independent
+acceptance. No execution arc, slice or CC assignment has been opened.
 
 Default future workflow: Two-Contributor (CDC + CC), with Duncan as Operator.
 Sofie currently owns framing; CC and the independent acceptance context are
@@ -108,6 +115,24 @@ approaches and makes the remaining tradeoffs inspectable. Do not create all
 future arc/slice documents now. Each execution slice gets its complete open set
 when it is ready, with concrete output and verification instructions.
 
+## Current research result
+
+Pass 01 proposes **femtovg + baseview** for the graph-first spike, with
+**egui + egui-baseview** as the fallback if conventional UI engineering becomes
+too costly. See the linked artifacts above for primary-source pins,
+alternatives, counterevidence and the full handoff. This is a provisional source
+recommendation. No local CPU/GPU result, rendered visual verdict, coherent
+dependency build or Bitwig host compatibility is established.
+
+Notable integration findings: explicit invalidation matters at every layer;
+the current egui adapter has a default 64 Hz repaint-flag timer; current Vizia
+uses Skia and defaults to continuous frame driving; the baseview CLAP/femtovg
+example provides a route but contains a hide-calls-show defect. Its OpenGL route
+and a future wgpu/Metal route require separate evaluation.
+
+Project 01 remains active. The ledger records author-attested evidence and
+pending independent/Operator review; Project 02 remains an unstarted stub.
+
 ## Definition of done
 
 The sibling [ledger](ledger.md) governs completion. The accepted result must:
@@ -146,10 +171,10 @@ See [OTH-001](../backlog/README.md#oth-001--clap-note-generator-integration).
 ## Open decisions
 
 - The target Mac/display configuration and representative OTH workload sizes.
-- The bounded initial research pass and its execution resource limit.
+- Whether any extension beyond the initial source-only pass is useful; none is implied.
 - Numerical CPU/GPU/memory and response targets after calibration.
 - Which model/reference sources define the first real OTH fixture.
-- The first-choice library and acceptable fallback; neither is selected yet.
+- Acceptance or revision of the provisional femtovg/baseview choice and egui fallback.
 
 ## Version history
 
@@ -157,3 +182,7 @@ See [OTH-001](../backlog/README.md#oth-001--clap-note-generator-integration).
   and the earlier OTH/Bitwig discussions. Preserves vector rendering as an
   investigable preference and separates research evidence from spike and host
   acceptance. No implementation assignment issued.
+
+- **v1.1 — 2026-12-09:** Recorded Duncan's research-start request, bounded the
+  source-only pass, linked the comparison/handoff and proposed a first choice
+  with explicit counterevidence. No implementation or independent close claimed.

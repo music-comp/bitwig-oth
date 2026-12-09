@@ -23,6 +23,11 @@ The intended result is a standalone Rust connected-graph visualiser that we
 can iterate on together: convincing enough visually and inexpensive enough
 computationally to justify investigating a native Bitwig plug-in editor next.
 
+Project 01's first source pass now provides a [proposed stack decision](../project01-rust-visualisation-research/artifacts/library-research.md)
+and [concrete spike inputs](../project01-rust-visualisation-research/artifacts/spike-handoff.md).
+They remain reviewable proposals. Their existence does not satisfy this stub's
+acceptance/entry gates or open implementation.
+
 ## Entry and authority
 
 Required inputs are a first-choice stack/fallback, stated limitations,
@@ -88,3 +93,6 @@ state tests remain [OTH-001](../backlog/README.md#oth-001--clap-note-generator-i
 - **v1.0 — 2026-12-09:** Dependent stub created from Duncan's requested
   sequence. Library, implementation, concrete slice design and performance
   thresholds deliberately await Project 01.
+
+- **v1.1 — 2026-12-09:** Linked Project 01's proposed research inputs without
+  advancing this project or issuing implementation work.

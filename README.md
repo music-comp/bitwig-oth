@@ -8,7 +8,7 @@ documentation live on the source branch. Never merge this branch into source.
 
 | Project | Status | Result | Dependency |
 | --- | --- | --- | --- |
-| [Project 01](project01-rust-visualisation-research/project-plan.md) | Planned | An evidence-backed first-choice Rust graphics/UI stack, fallback and evaluation contract | OTH visual use cases and target environment to calibrate |
+| [Project 01](project01-rust-visualisation-research/project-plan.md) | Active; source pass proposed | femtovg/baseview first choice, egui fallback; acceptance and measurements pending | OTH visual use cases and target environment to calibrate |
 | [Project 02](project02-oth-visualiser-spike/project-plan.md) | Stub; not started | A standalone connected-graph visualiser refined through visual review and resource measurements | Accepted Project 01 selection/handoff |
 
 [The backlog](backlog/README.md) retains the later CLAP integration and other
@@ -19,14 +19,16 @@ CLAP integration once the visual result and resource use are satisfactory.
 ## How to enter
 
 Read [AGENTS.md](AGENTS.md), the relevant project plan and its sibling ledger.
-Both project ledgers are open. No library has been selected and no benchmark,
-spike, plug-in or independent acceptance is claimed.
+Both project ledgers are open. Project 01 now has a provisional source-backed
+recommendation, not a measured or accepted graphics implementation.
 
-The bootstrap creates project-level roadmaps only. No arc/slice execution or CC
-assignment has been opened. Detail the first arc and slice when research is
-ready to start; do not generate empty prompts or pre-filled close documents.
-Use the default Two-Contributor Workflow for future execution unless Duncan
-selects another arrangement. Current bootstrap checks are author self-checks.
+- [Library comparison, recommendation and pinned sources](project01-rust-visualisation-research/artifacts/library-research.md)
+- [Proposed Project 02 workloads, visual rubric and measurement contract](project01-rust-visualisation-research/artifacts/spike-handoff.md)
+
+These are CDC research inputs at project scale. No arc/slice execution, CC
+assignment, benchmark, spike, plug-in or independent acceptance has been opened
+or claimed. Use the default Two-Contributor Workflow for future execution
+unless Duncan selects another arrangement. Self-checks remain author-attested.
 
 ## Record conventions
 
